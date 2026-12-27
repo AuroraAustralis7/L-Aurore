@@ -1,0 +1,20 @@
+.nav_list {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.navbar {
+  width: 50vw;
+  align-self: center;
+}
+
+.title {
+  font-size: 5ch;
+}
+
+.big_div {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}

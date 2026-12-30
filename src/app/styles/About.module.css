@@ -1,0 +1,16 @@
+.main_div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.header {
+  font-size: 3ch;
+}
+
+.main_text {
+  display: flex;
+  flex-direction: column;
+  gap: 3ch;
+  text-align: center;
+}

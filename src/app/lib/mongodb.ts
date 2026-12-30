@@ -1,22 +1,20 @@
-import { MongoClient } from "mongodb";
+import mongoose from "mongoose";
 
-declare global {
-  var _mongoClientPromise: Promise<MongoClient> | undefined;
+const MONGODB_URI = process.env.MONGODB_URI || "";
+
+if (!MONGODB_URI) {
+  console.log("URI not found");
 }
 
-const uri = process.env.MONGODB_URI;
-const options = {};
+const connectMongoDB = async () => {
+  try {
+    await mongoose.connect(MONGODB_URI, {
+      dbName: "db",
+    });
+    console.log("Connected to MongoDB.");
+  } catch (error) {
+    throw new Error("Failed to connect to MongoDB");
+  }
+};
 
-let client: MongoClient;
-let clientPromise: Promise<MongoClient>;
-
-if (!uri) {
-  throw new Error("Please add your Mongo URI to .env.local");
-}
-
-client = new MongoClient(uri, options);
-clientPromise = client.connect();
-
-// Export a module-scoped MongoClient promise. By doing this in a
-// separate module, the client can be shared across functions.
-export default clientPromise;
+export default connectMongoDB;
